@@ -1,0 +1,76 @@
+{
+  "info": {
+    "name": "Payment Service API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Checkout Session",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/create-checkout-session",
+          "host": ["{{base_url}}"],
+          "path": ["api", "create-checkout-session"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"amount\": 1000,\n    \"currency\": \"usd\",\n    \"description\": \"Test Payment\",\n    \"success_url\": \"https://your-success-url.com\",\n    \"cancel_url\": \"https://your-cancel-url.com\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Get All Payments",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/payments",
+          "host": ["{{base_url}}"],
+          "path": ["api", "payments"]
+        }
+      }
+    },
+    {
+      "name": "Get Payment by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/payments/{{payment_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "payments", "{{payment_id}}"]
+        }
+      }
+    },
+    {
+      "name": "Create Manual Payment",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/payments/manual",
+          "host": ["{{base_url}}"],
+          "path": ["api", "payments", "manual"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"amount\": 1000,\n    \"currency\": \"usd\",\n    \"description\": \"Manual Payment\",\n    \"status\": \"completed\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/health",
+          "host": ["{{base_url}}"],
+          "path": ["api", "health"]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+You're absolutely right — this is a critical edge case.
+
+If a customer completes payment but closes the tab (or the browser crashes), you’ll:
+
+✅ Still get the payment confirmation via Stripe webhook.
+
+❌ But you may lose the user’s contact info (if it wasn’t stored earlier).
+
+❌ And won’t be able to send WhatsApp confirmation or create the user account.
+
+🔒 How to Prevent This (Best Practices)
+✅ Solution: Store User Info Before Redirecting to Stripe
+Instead of relying only on metadata inside Stripe, you should:
+
+1. Submit Info to Your Backend Before Stripe
+When the user fills the form (Name, WhatsApp, Plan, Batch):
+
+First: ✅ Call your backend API to store this info in a temporary collection/table.
+
+ts
+Copy
+Edit
+POST /api/temp-checkout-session
+{
+  name: "Rahul S.",
+  whatsapp: "+91XXXXXXXX88",
+  planId: "plan_xyz",
+  batchId: "batch_abc"
+}
+Backend response includes: tempCheckoutId (UUID)
+
+2. Create Stripe Checkout Session with tempCheckoutId in Metadata
+ts
+Copy
+Edit
+metadata: {
+  tempCheckoutId: "abc123-uuid"
+}
+3. After Stripe Payment, Webhook Uses tempCheckoutId to Get Full Info
+In webhook:
+
+ts
+Copy
+Edit
+const tempCheckoutId = session.metadata.tempCheckoutId;
+const tempData = await getTempCheckout(tempCheckoutId);
+
+await createUserAndAssign({
+  name: tempData.name,
+  whatsapp: tempData.whatsapp,
+  planId: tempData.planId,
+  batchId: tempData.batchId
+});
+
+await deleteTempCheckout(tempCheckoutId);
+🔄 Benefits of This Flow
+✅ User data is safe, even if they close the tab after paying.
+
+✅ You don't rely solely on Stripe for user info.
+
+✅ You can track abandoned payments too (if payment fails or not completed).
+
+✅ You get a clean, reliable pipeline for user creation, plan linking, batch linking, and messaging.
+

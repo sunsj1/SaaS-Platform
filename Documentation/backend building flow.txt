@@ -1,0 +1,98 @@
+✅ Start with: Auth + Seller Settings (Basic Org Setup)
+This will help you:
+
+Create seller accounts
+
+Set their studio/gym/tuition center info
+
+Configure Stripe & WhatsApp keys
+
+Generate their public link (e.g., fitflow.app/thefitstudio)
+
+📍 Why: Everything else (plans, batches, users) is scoped under a seller/org, so you need this to start storing and associating data properly.
+
+🔁 Next: Plans Module
+Endpoints to build:
+
+POST /plans – Create a new plan
+
+GET /plans – List all plans for the seller
+
+PATCH /plans/:id – Update/edit plan
+
+DELETE /plans/:id – Delete plan
+
+PATCH /plans/:id/toggle-active – Activate/Deactivate
+
+GET /plans/:id – View plan details (including linked batches)
+
+📍 Why: Batches are linked to plans, so this should be ready first.
+
+⏰ Then: Batches Module
+Endpoints:
+
+POST /batches – Create batch (linked to a plan)
+
+GET /batches – List all batches (optionally filtered by plan)
+
+PATCH /batches/:id – Edit batch
+
+DELETE /batches/:id – Delete
+
+GET /batches/:id – View batch with member list
+
+📍 Why: Batch info is shown to customers before payment and used when user joins after payment.
+
+👤 Then: Users / Customers Module
+Endpoints:
+
+POST /users/manual – Admin creates user manually
+
+GET /users – List with filters
+
+GET /users/:id – View profile
+
+PATCH /users/:id – Update details
+
+POST /users/:id/reminder – Send WhatsApp message
+
+⚠️ Include webhook to auto-create user after Stripe payment succeeds (from metadata).
+
+💳 Stripe + Webhook (Already partially done)
+You’ve already done payments integration, just ensure:
+
+You capture user info + plan + batch in metadata.
+
+On successful payment (checkout.session.completed):
+
+Create user entry
+
+Add to plan and batch
+
+Trigger welcome + confirmation message via WhatsApp
+
+📊 Dashboard Module
+Once the above modules are in place, this becomes easy:
+
+Total customers
+
+Total active plans
+
+Active batches
+
+Upcoming expiries
+
+Reminder button endpoint: POST /reminders/upcoming
+
+✅ Suggested Backend Build Order (Recap)
+🔐 Auth + Settings (Org/Seller) ------settings done,auth will done later.
+
+📦 Plans
+
+⏰ Batches
+
+👥 Users
+
+💳 Stripe webhook for post-payment user creation
+
+📊 Dashboard APIs

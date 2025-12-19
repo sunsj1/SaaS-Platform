@@ -1,0 +1,42 @@
+✅ Updated Batch ↔ Plan Flow
+🧑‍💼 Admin Side
+1. Create Batch Flow
+Admin goes to “Batches”
+
+Clicks + Create New Batch
+
+Fills:
+
+Batch Name
+
+Time Slot
+
+Max Members (optional)
+
+Select Plan(s) this batch belongs to (multi-select dropdown)
+
+OR
+2. Assign Batches from Plan
+Admin opens a Plan Details page
+
+Sees a “Linked Batches” section
+
+Clicks + Add Existing Batch or + Create New Batch
+
+Associates batch with that plan
+
+✅ You can support both options for flexibility
+
+👤 Customer Side
+1. Plan Showcase Page
+On the public seller page (the one they put in Instagram bio), for each plan listed:
+
+✨ Show linked batches as info:
+
+java
+Copy
+Edit
+21-Day Yoga Plan – ₹1299  
+🕒 Available Batches:  
+  • Morning Yoga (6:00–7:00AM)  
+  • Evening Yoga (7:00–8:00PM)

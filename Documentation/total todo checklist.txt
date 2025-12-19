@@ -1,0 +1,101 @@
+🧑‍💼 Admin Panel Feature Checklist
+📊 Dashboard Overview
+✅ Total Transactions
+
+✅ Total Customers
+
+✅ Active Plans & Batches
+
+✅ Upcoming Expiry Table
+
+✅ "Send Reminder" for expiring customers
+
+⏳ Show total batches + member count vs limit (mentioned to be added)
+
+
+📦 Plans Management
+✅ List All Plans
+
+✅ Toggle Active/Inactive
+
+✅ Create/Edit/Delete Plan
+
+✅ Link Plan to Batches
+
+✅ View plan details with attached batches
+
+
+
+🗂️ Batch Management
+✅ List All Batches
+
+✅ View Members by Batch
+
+✅ Link to Plan (from both sides)
+
+✅ Create/Edit/Delete Batch
+
+✅ Message Batch (WhatsApp reminder)
+
+
+
+👥 Customer Management
+
+⏳ List all customers
+
+⏳ Show active plan, expiry date
+
+⏳ Show batch info
+
+⏳ Send reminders individually or in bulk
+
+
+
+💳 Payments (Stripe)
+✅ Webhook integration (backend done)
+
+✅ Fetch payment status (completed)
+
+⏳ Show transaction history in UI
+
+⏳ Filter/search by date, user, plan (optional but helpful)
+
+
+
+⚙️ Settings Page
+✅ Business Info (name, category, WhatsApp)
+
+✅ Stripe Config (key + webhook status)
+
+✅ WhatsApp Config (key, webhook, templates)
+
+✅ Copy public link button
+
+✅ All actions print payload & response to console
+
+
+
+🌐 Landing Page (Public Link)
+✅ Showcase active plans
+
+✅ Show batch options under each plan
+
+⏳ Integrate payment
+
+⏳ Redirect to WhatsApp confirmation after payment
+
+✨ Optional/Nice-to-Have
+⏳ Basic Analytics/Graphs (monthly sales, active users trend)
+
+⏳ WhatsApp Message Logs UI (who got which message, when)
+
+⏳ Manual payment entry (for offline cash users)
+
+⏳ Admin notes per customer (visible in customer detail page)
+
+🔄 Pending Integration Work
+⏳ Frontend ↔ Stripe backend connection
+
+⏳ Batch auto-join logic post-payment (from webhook)
+
+⏳ WhatsApp message trigger on payment (connect webhook to frontend)

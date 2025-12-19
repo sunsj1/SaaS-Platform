@@ -1,0 +1,120 @@
+📊 Dashboard (Overview Cards + Table)
+----------------------------------------------------------
+| 🔁 Total Transactions |  ₹1,42,000                      |
+| 👥 Total Customers    |  320                           |
+| 📦 Active Plans       |  7                             |
+| ⏰ Active Batches      |  5                             |
+----------------------------------------------------------
+
+Upcoming Expiries (Next 7 Days)
+----------------------------------------------------------
+| Customer Name | Plan Name         | Ends On     |
+----------------------------------------------------------
+| Reena S.      | Gym Monthly Plan  | 18 May 2025 |
+| Rahul K.      | Yoga Flow         | 19 May 2025 |
+| Aisha T.      | NEET Crash Course | 20 May 2025 |
+----------------------------------------------------------
+
+📦 Plans Page
+
+----------------------------------------------------------
+| Plan Name            | Price  | Duration | Status | Actions         |
+----------------------------------------------------------
+| Monthly Gym Plan     | ₹999   | 30 Days  | ✅ Active   | [Edit] [Deactivate] |
+| 21-Day Yoga Plan     | ₹1299  | 21 Days  | ✅ Active   | [Edit] [Deactivate] |
+| Crash Physics Batch  | ₹1500  | 45 Days  | ❌ Inactive | [Edit] [Activate]   |
+----------------------------------------------------------
+[ + Create New Plan ]   [ Copy Public Link ]
+
+
+📁 Transactions Page
+
+---------------------------------------------------------------
+| Date       | Customer Name | Plan               | Amount | Status   |
+---------------------------------------------------------------
+| 15 May 2025| Tanya R.       | 21-Day Yoga Plan   | ₹1299  | ✅ Paid    |
+| 14 May 2025| Rahul S.       | Gym Monthly Plan   | ₹999   | ✅ Paid    |
+| 13 May 2025| Neha J.        | Physics Batch      | ₹1500  | ❌ Failed  |
+---------------------------------------------------------------
+
+
+📅 Batches Page
+
+----------------------------------------------------------
+| Batch Name         | Time        | Members | Actions   |
+----------------------------------------------------------
+| Morning Yoga       | 6:00–7:00AM |   25    | [View] [Message] [Edit] |
+| NEET Crash Batch   | 5:00–7:00PM |   15    | [View] [Message] [Edit] |
+| Gym Evening Slot   | 6:00–8:00PM |   32    | [View] [Message] [Edit] |
+----------------------------------------------------------
+[ + Create New Batch ]
+
+
+➤ Batch Detail View
+
+Batch: Morning Yoga (6:00–7:00AM)
+
+Members (25)
+-----------------------------------------------------
+| Customer Name | Plan Name         | End Date     |
+-----------------------------------------------------
+| Anjali M.     | 21-Day Yoga Plan  | 20 Jun 2025  |
+| Ravi S.       | Monthly Gym Plan  | 5 Jun 2025   |
+| Tanya R.      | Meditation Plan   | 28 May 2025  |
+-----------------------------------------------------
+
+
+👥 Customers Page
+
+-------------------------------------------------------------
+| Name       | Phone         | Plan Name         | Ends On     | Actions       |
+-------------------------------------------------------------
+| Anjali M.  | +91-XXXXXX123 | Yoga Plan         | 20 Jun 2025 | [View] [Send Reminder] |
+| Ravi S.    | +91-XXXXXX234 | Gym Monthly Plan  | 5 Jun 2025  | [View] [Send Reminder] |
+| Tanya R.   | +91-XXXXXX789 | Meditation Plan   | 28 May 2025 | [View] [Send Reminder] |
+-------------------------------------------------------------
+
+
+💬 WhatsApp Messages (Templates & History)
+
+Message Templates Tab
+----------------------------------------------------------
+| Type            | Message Preview                  | Actions      |
+----------------------------------------------------------
+| Welcome         | "Thank you for joining!"         | [Edit] [Send Test] |
+| Payment Success | "Payment received! 🎉"           | [Edit] [Send Test] |
+| Daily Reminder  | "Your class starts in 1 hour..." | [Edit] [Schedule]  |
+----------------------------------------------------------
+[ + Add New Template ]
+
+Message History Tab
+-------------------------------------------------------------
+| Date        | Batch / User      | Message Type     | Status  |
+-------------------------------------------------------------
+| 16 May 2025 | Morning Yoga      | Daily Reminder   | ✅ Sent   |
+| 15 May 2025 | Tanya R.          | Payment Receipt  | ✅ Sent   |
+| 15 May 2025 | NEET Crash Batch  | Class Cancelled  | ✅ Sent   |
+-------------------------------------------------------------
+
+
+⚙️ Settings Page
+
+----------------------------------------------------------
+| Name:        | The Fit Studio                         |
+| Category:    | Wellness                               |
+| WhatsApp No: | +91-XXXXXX999                          |
+| Public Link: | fitflow.app/thefitstudio  [Copy Link]  |
+----------------------------------------------------------
+
+WhatsApp Config
+----------------------------------------------------------
+| API Key       | sk_test_xxx                           |
+| Templates     | ✅ Synced                             |
+| Webhook URL   | https://yourapp.com/webhook           |
+----------------------------------------------------------
+
+Stripe Config
+----------------------------------------------------------
+| Stripe Key    | pk_test_xxx                           |
+| Webhook       | ✅ Connected                          |
+----------------------------------------------------------

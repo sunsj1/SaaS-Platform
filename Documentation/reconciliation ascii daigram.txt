@@ -1,0 +1,55 @@
+                 +-------------------------+
+ Payment Event ->| Webhook Receiver        |
+  (charge/refund)|  (Stripe/Razorpay)      |
+                 +-----------+-------------+
+                             |
+                             v
+                 +-------------------------+
+                 | Ledger DB (append-only) |
+                 | charge, fee, refund,    |
+                 | payout, transfer rows   |
+                 +-----------+-------------+
+                             |
+                             v
+         +-------------------+-------------------+
+         |  Reconciliation Service (nightly job) |
+         +-------------------+-------------------+
+                             |
+         +---------------------------------------------+
+         |                                             |
+   +-----v------+   +------------------+   +------------------------+
+   | Fetch CSV  |-->| Match by IDs     |-->| If match: OK ✅         |
+   | Settlement |   |                  |   +------------------------+
+   +------------+   |                  |   +------------------------+
+                    |                  |-->| If missing: Insert ⚠️   |
+                    |                  |   +------------------------+
+                    |                  |   +------------------------+
+                    |                  |-->| If mismatch: Flag 🚨    |
+                    +------------------+   | Send to Admin Dashboard|
+                                           +------------------------+
+--------------------------------------------------------------------------------------------------------------
+Scenario 2
+
+Customer -> Merchant Website -> SaaS Backend -> Payment Provider
+   |            |                     |                 |
+   | select     | create order        | create session  |
+   | checkout   | -> (merchant_id)    | -> transfer_data.destination = acct_123
+   |            |                     |                 |
+   Customer completes payment on Provider UI
+   Provider -> Webhook Receiver (SaaS)
+              verify sig -> append ledger entry (charge)
+   Provider settles -> payout to Merchant Bank (provider handles)
+   Provider -> Webhook Receiver: payout.succeeded -> append payout ledger entry
+-----------------------------------------------------------------------------------------------------------
+Nightly Reconciliation Job
+  |
+  v
+For each merchant:
+  - Fetch provider settlement CSV/API for merchant connected account
+  - Ingest rows into staging table
+  - For each provider_row:
+      - Try to match provider_object_id to ledger_entries
+      - If matched & amounts equal -> mark reconciled
+      - If matched & mismatch -> create discrepancy for finance
+      - If not matched -> insert missing ledger entry or flag for review
+  - Summarize totals and notify finance/admin of any issues

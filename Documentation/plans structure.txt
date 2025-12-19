@@ -1,0 +1,54 @@
+🧾 Plan Card UI Example
+
+🧘‍♀️ 21-Day Yoga Plan
+💰 ₹1299  
+📅 Duration: 21 Days  
+🕒 Available Batches:
+   • Morning Yoga (6:00–7:00AM)
+   • Evening Yoga (7:00–8:00PM)
+🔗 [Buy Now]
+
+
+🧑‍💼 For Admin (Dashboard > Plan Details Page)
+In the admin dashboard, when viewing a plan, you can show a "Linked Batches" section:
+Plan: 21-Day Yoga Plan
+
+💰 Price: ₹1299  
+🕒 Duration: 21 Days  
+📦 Linked Batches:
+   -----------------------------------------------------
+   | Batch Name     | Time          | Members | Actions   |
+   -----------------------------------------------------
+   | Morning Yoga   | 6:00–7:00AM   |   18    | [View] [Unlink] |
+   | Evening Yoga   | 7:00–8:00PM   |   21    | [View] [Unlink] |
+   -----------------------------------------------------
+[ + Add Existing Batch ]  [ + Create & Link New Batch ]
+
+
+🧩 Technical Implementation
+🔗 Backend
+Each plan stores an array of linkedBatchIds
+
+Use batch model to fetch batch info via those IDs
+
+🔄 API Flow
+When fetching a plan:
+GET /plans/:id → also returns linked batch info:
+
+json
+Copy
+Edit
+{
+  "id": "plan123",
+  "name": "21-Day Yoga",
+  "price": 1299,
+  "batches": [
+    { "id": "batch001", "name": "Morning Yoga", "time": "6:00–7:00AM", "members": 18 },
+    { "id": "batch002", "name": "Evening Yoga", "time": "7:00–8:00PM", "members": 21 }
+  ]
+}
+✅ Benefits
+For Customers	For Admin
+See batch timing before buy	Link/unlink batches easily
+Better plan decision-making	Track plan-to-batch connections
+Smoother post-payment UX	Manage batch-specific membership
